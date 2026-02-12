@@ -28,8 +28,6 @@ export default [
   },
 
   eslint.configs.recommended,
-  ...tseslint.configs.recommended,
-  ...tseslint.configs.recommendedTypeChecked,
 
   {
     files: ["src/**/*.{ts,tsx}", "tests/**/*.ts"],
@@ -54,6 +52,7 @@ export default [
     },
 
     rules: {
+      ...tseslint.configs.recommendedTypeChecked[0].rules,
       "@typescript-eslint/no-floating-promises": "error",
       "@typescript-eslint/await-thenable": "error",
       "@typescript-eslint/no-misused-promises": "error",

@@ -1,24 +1,27 @@
-"use client";
+"use client"
 /**
  * This is a minimal welcome page for the starter.
  *
  * _Feel free to delete this file_
  **/
 
-import { useState } from "react";
-import styles from "./welcome.module.css";
+import { useState } from "react"
+import styles from "./welcome.module.css"
+import { Button } from "@/components/ui/button"
 
 export const Welcome = () => {
   return (
     <div className={styles.container}>
-      <header className={styles.header}>
-        <h1 className={styles.title}>Welcome to RedwoodSDK</h1>
-        <p className={styles.subtitle}>
-          You’ve just installed the starter project. Here’s what to do next. 
+      <header className="mb-8 text-center">
+        <h1 className="text-4xl font-bold text-red-500 mb-4">
+          Welcome to RedwoodSDK
+        </h1>
+        <p className="text-lg text-gray-600">
+          You’ve just installed the starter project. Here’s what to do next.
         </p>
       </header>
 
-      <main>
+      <main className="bg-bg border border-border rounded-lg p-6">
         <section className={styles.section}>
           <h2 className={styles.sectionTitle}>Next steps</h2>
           <ol className={styles.list}>
@@ -79,22 +82,22 @@ export const Welcome = () => {
         </section>
       </main>
     </div>
-  );
-};
+  )
+}
 
 const Copy = ({ textToCopy }: { textToCopy: string }) => {
-  const [copied, setCopied] = useState(false);
+  const [copied, setCopied] = useState(false)
 
   const handleCopy = () => {
     navigator.clipboard.writeText(textToCopy).then(() => {
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    });
-  };
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2000)
+    })
+  }
 
   return (
-    <button onClick={handleCopy} className={styles.copyButton}>
+    <Button variant="outline" onClick={handleCopy}>
       {copied ? "Copied!" : "Copy"}
-    </button>
-  );
-};
+    </Button>
+  )
+}

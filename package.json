@@ -21,7 +21,9 @@
     "check": "npm run generate && npm run types",
     "types": "tsc",
     "test": "playwright test --ui",
-    "doc": "TEST2DOC=true playwright test --config=playwright-test2doc.config.ts"
+    "doc": "TEST2DOC=true playwright test --config=playwright-test2doc.config.ts",
+    "seed": "rwsdk worker-run ./src/scripts/seed.ts"
+  
   },
   "dependencies": {
     "class-variance-authority": "^0.7.1",
